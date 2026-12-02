@@ -1,98 +1,186 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useState } from "react";
+import { StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+export default function Index() {
+  const [user, setUser] = useState("");
+  const [password, setPassword] = useState("");
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <View style={styles.container}>
+      <View style={styles.logoContainer}>
+        <Text style={styles.logo}>Wa<Text style={styles.logoHighlight}>Track</Text></Text>
+        <Text style={styles.subtitle}>Seu universo de séries e animes.</Text>
+      </View>
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+      <View style={styles.form}>
+        <Text style={styles.title}>Bem-vindo de volta!</Text>
+        <Text style={styles.description}>
+          Entre na sua conta para continuar acompanhando seus títulos.
+        </Text>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <Text style={styles.label}>Usuário</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Digite seu usuário"
+          placeholderTextColor="#6B7280"
+          value={user}
+          onChangeText={setUser}
+          autoCapitalize="none"
+        />
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <Text style={styles.label}>Senha</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Digite sua senha"
+          placeholderTextColor="#6B7280"
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+        />
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <TouchableOpacity style={styles.forgotPassword}>
+          <Text style={styles.forgotText}>Esqueceu sua senha?</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.button}>
+          <Text style={styles.buttonText}>Entrar</Text>
+        </TouchableOpacity>
+
+        <View style={styles.registerContainer}>
+          <Text style={styles.registerText}>Ainda não possui uma conta? </Text>
+          
+          <TouchableOpacity>
+            <Text style={styles.registerLink}>Cadastre-se</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: "#111827",
+    justifyContent: "center",
+    paddingHorizontal: 28,
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+
+  logoContainer: {
+    alignItems: "center",
+    marginBottom: 55,
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+
+  logo: {
+    color: "#FFFFFF",
+    fontSize: 42,
+    fontWeight: "bold",
+    letterSpacing: -1.5,
   },
+
+  logoHighlight: {
+    color: "#8B5CF6",
+  },
+
+  subtitle: {
+    color: "#9CA3AF",
+    fontSize: 14,
+    marginTop: 8,
+  },
+
+  form: {
+    width: "100%",
+    backgroundColor: "#1F2937",
+    padding: 24,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: "#374151",
+  },
+
   title: {
-    textAlign: 'center',
+    color: "#FFFFFF",
+    fontSize: 24,
+    fontWeight: "bold",
+    marginBottom: 8,
   },
-  code: {
-    textTransform: 'uppercase',
+
+  description: {
+    color: "#9CA3AF",
+    fontSize: 13,
+    lineHeight: 20,
+    marginBottom: 28,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+
+  label: {
+    color: "#E5E7EB",
+    fontSize: 14,
+    fontWeight: "600",
+    marginBottom: 9,
+  },
+
+  input: {
+    backgroundColor: "#111827",
+    borderWidth: 1,
+    borderColor: "#374151",
+    borderRadius: 12,
+    height: 52,
+    paddingHorizontal: 15,
+    color: "#FFFFFF",
+    fontSize: 14,
+    marginBottom: 20,
+  },
+
+  forgotPassword: {
+    alignSelf: "flex-end",
+    marginTop: -8,
+    marginBottom: 25,
+  },
+
+  forgotText: {
+    color: "#A78BFA",
+    fontSize: 13,
+    fontWeight: "500",
+  },
+
+  button: {
+    backgroundColor: "#8B5CF6",
+    height: 52,
+    borderRadius: 12,
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: 5,
+  },
+
+  buttonText: {
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+
+  registerContainer: {
+    flexDirection: "row",
+    justifyContent: "center",
+    flexWrap: "wrap",
+    marginTop: 25,
+  },
+
+  registerText: {
+    color: "#9CA3AF",
+    fontSize: 13,
+  },
+
+  registerLink: {
+    color: "#A78BFA",
+    fontSize: 13,
+    fontWeight: "bold",
+  },
+
+  footer: {
+    color: "#4B5563",
+    fontSize: 10,
+    letterSpacing: 2,
+    textAlign: "center",
+    marginTop: 35,
   },
 });
+
